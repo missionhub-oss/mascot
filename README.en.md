@@ -21,7 +21,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-E00818?style=for-the-badge" alt="Apache License 2.0"></a>
   <a href="docs/ip-guide.md"><img src="https://img.shields.io/badge/Version-v0.1_Draft-282828?style=for-the-badge" alt="Version v0.1 Draft"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Sticker_Spec-1%3A1_Square-483038?style=for-the-badge" alt="1:1 Square Sticker Spec"></a>
-  <a href="characters/missionhub-chan/README.md"><img src="https://img.shields.io/badge/Assets-20_Static_%2B_3_Animated-D80010?style=for-the-badge" alt="20 Static and 3 Animated Stickers"></a>
+  <a href="characters/missionhub-chan/README.md"><img src="https://img.shields.io/badge/Assets-28_Static_%2B_3_Animated-D80010?style=for-the-badge" alt="28 Static and 3 Animated Stickers"></a>
 </p>
 
 <p><a href="README.md">简体中文</a> · <strong>English</strong></p>
@@ -72,7 +72,7 @@ Welcome to the **MissionHub Open Source Community Mascot Repository** (`missionh
         <img src="https://img.shields.io/badge/Comic_Yellow-%23F8C030-F8C030?style=flat-square" alt="Comic Yellow #F8C030">
       </p>
       <p>
-        <a href="characters/missionhub-chan/README.md"><strong>Browse Full Character Gallery (Reference + 20 Static + 3 Animated) →</strong></a> &nbsp;·&nbsp;
+        <a href="characters/missionhub-chan/README.md"><strong>Browse Full Character Gallery (Reference + 28 Static + 3 Animated) →</strong></a> &nbsp;·&nbsp;
         <a href="characters/missionhub-chan/pets/README.md"><strong>Agent Desktop Pets Pack (20 Frames) →</strong></a> &nbsp;·&nbsp;
         <a href="docs/ip-guide.md">IP Specification</a> &nbsp;·&nbsp;
         <a href="characters/missionhub-chan/community/README.md">Community Derivatives</a>
@@ -89,8 +89,9 @@ Every sticker follows a strict **1:1 square aspect ratio** organized cleanly int
 | :---: | :---: | :---: | :---: |
 | <a href="characters/missionhub-chan/animated/01-clapping.gif"><img src="characters/missionhub-chan/animated/01-clapping.gif" width="160" alt="Clapping animation"></a><br>**01 Clapping** | <a href="characters/missionhub-chan/animated/02-surprised.gif"><img src="characters/missionhub-chan/animated/02-surprised.gif" width="160" alt="Surprised sparkle eyes animation"></a><br>**02 Surprised!!** | <a href="characters/missionhub-chan/animated/03-dazed.gif"><img src="characters/missionhub-chan/animated/03-dazed.gif" width="160" alt="Dazed blank stare animation"></a><br>**03 Dazed** | <a href="characters/missionhub-chan/static/02-agent-start.png"><img src="characters/missionhub-chan/static/02-agent-start.png" width="160" alt="Agent, Start!"></a><br>**02 Agent, Start!** |
 | <a href="characters/missionhub-chan/static/08-bug-away.png"><img src="characters/missionhub-chan/static/08-bug-away.png" width="160" alt="Bug Away!"></a><br>**08 Bug Away!** | <a href="characters/missionhub-chan/static/12-kernel-panic.png"><img src="characters/missionhub-chan/static/12-kernel-panic.png" width="160" alt="Kernel Panic!"></a><br>**12 Kernel Panic!** | <a href="characters/missionhub-chan/static/17-west-build.png"><img src="characters/missionhub-chan/static/17-west-build.png" width="160" alt="west build go!"></a><br>**17 west build** | <a href="characters/missionhub-chan/static/18-bitbake-wait.png"><img src="characters/missionhub-chan/static/18-bitbake-wait.png" width="160" alt="BitBake still baking"></a><br>**18 BitBake Wait** |
+| <a href="characters/missionhub-chan/static/21-so-bold.png"><img src="characters/missionhub-chan/static/21-so-bold.png" width="160" alt="So bold!"></a><br>**21 So Bold!** | <a href="characters/missionhub-chan/static/22-atfa.png"><img src="characters/missionhub-chan/static/22-atfa.png" width="160" alt="ATFA"></a><br>**22 ATFA** | <a href="characters/missionhub-chan/static/26-ride-ai-bike.png"><img src="characters/missionhub-chan/static/26-ride-ai-bike.png" width="160" alt="Ride AI!"></a><br>**26 Ride AI!** | <a href="characters/missionhub-chan/static/28-go-tonight.png"><img src="characters/missionhub-chan/static/28-go-tonight.png" width="160" alt="Go Tonight!"></a><br>**28 Go Tonight!** |
 
-Browse all 23 stickers and the official reference sheet in [`characters/missionhub-chan/README.md`](characters/missionhub-chan/README.md) and [`characters/missionhub-chan/manifest.json`](characters/missionhub-chan/manifest.json).
+Browse all 31 stickers and the official reference sheet in [`characters/missionhub-chan/README.md`](characters/missionhub-chan/README.md) and [`characters/missionhub-chan/manifest.json`](characters/missionhub-chan/manifest.json).
 
 ## Directory Structure & 1:1 Spec
 

@@ -64,7 +64,7 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
 | 目录 | 资产类型 | 比例要求 | 当前数量 | 格式与实测分辨率 |
 | --- | --- | :---: | :---: | --- |
 | [`reference/`](reference/missionhub-chan-reference.png) | 角色标准参考图 | 原画幅 | 1 张 | PNG（8-bit RGB），`1122 × 1402 px`（正式形象 + Q 版形象） |
-| [`static/`](static/) | 静态表情包图 | **1:1** | 20 张 | PNG（8-bit RGB），`1254 × 1254 px` |
+| [`static/`](static/) | 静态表情包图 | **1:1** | 28 张 | PNG（8-bit RGB），`1254 × 1254 px` / `1024 × 1024 px` |
 | [`animated/`](animated/) | 动态表情包图 | **1:1** | 3 张 | GIF（GIF89a），`313 × 313 px` / `362 × 362 px` |
 | [`pets/`](pets/README.md) | Agent 桌面宠物套件 | **1:1** | 20 帧 + 7 动图 | 5×4 透明 WebP 图集、20 张 `256 × 256 px` PNG、7 组透明 GIF 与 ES Module 运行时 |
 | [`community/`](community/README.md) | 社区二创作品 | 表情包 **1:1** | 开放投稿 | 遵循 [Apache License 2.0](../../LICENSE) |
@@ -149,6 +149,24 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
 | 18 | `18-bitbake-wait.png` | BitBake 还在烤 | 托腮放空等待，身前 `Yocto` 迷你烤箱正慢悠悠烤着一片芯片吐司，墙上挂钟滴答走动；用于漫长镜像烘焙等待。 |
 | 19 | `19-cache-gone.png` | 缓存没了 | 跪趴大哭，旁边 `Yocto` 黑色工具箱空空如也冒出灰烟，头顶悬着红色刷新箭头；用于 `sstate-cache` 失效或误删缓存现场。 |
 | 20 | `20-one-line-rebuild.png` | 改一行，编一天 | 挂着黑眼圈嘴角流口水软绵绵趴在 `Yocto` 笔记本上，背后大钟指针飞转；用于改动一行配方触发全量重编的真实写照。 |
+
+### 六、开源社区与日常互动（21–28）
+
+| 预览 | 预览 | 预览 | 预览 |
+| :---: | :---: | :---: | :---: |
+| <img src="static/21-so-bold.png" width="180" alt="你胆子真是肥嘟嘟"><br>**21 你胆子真是肥嘟嘟**<br>`21-so-bold.png` | <img src="static/22-atfa.png" width="180" alt="ATFA"><br>**22 ATFA**<br>`22-atfa.png` | <img src="static/23-where-to-start.png" width="180" alt="从哪读起？"><br>**23 从哪读起？**<br>`23-where-to-start.png` | <img src="static/24-capybara-zen.png" width="180" alt="稳如卡皮巴拉"><br>**24 稳如卡皮巴拉**<br>`24-capybara-zen.png` |
+| <img src="static/25-debut-stage.png" width="180" alt="出道吧！"><br>**25 出道吧！**<br>`25-debut-stage.png` | <img src="static/26-ride-ai-bike.png" width="180" alt="驾驭 AI！"><br>**26 驾驭 AI！**<br>`26-ride-ai-bike.png` | <img src="static/27-open-source-together.png" width="180" alt="一起开源！"><br>**27 一起开源！**<br>`27-open-source-together.png` | <img src="static/28-go-tonight.png" width="180" alt="今晚就冲！"><br>**28 今晚就冲！**<br>`28-go-tonight.png` |
+
+| 编号 | 文件名 | 画面文案 | 画面与使用场景 |
+| --- | --- | --- | --- |
+| 21 | `21-so-bold.png` | 你胆子真是肥嘟嘟 | 鼓腮皱眉叉腰直指镜头吐槽；用于轻松调侃大胆改动、直接推主线或群聊互动。 |
+| 22 | `22-atfa.png` | ATFA | 半眯红眸露虎牙朝下指向“ATFA”；用于群聊提醒先问 Agent 或玩梗互动。 |
+| 23 | `23-where-to-start.png` | 从哪读起？ | 双眼转红圈抱头面对堆成山的 C / Rust 代码卷轴；用于初次克隆大型开源仓库时的真实写照。 |
+| 24 | `24-capybara-zen.png` | 稳如卡皮巴拉 | 头顶小橘子与卡皮巴拉一同闭眼禅修，四周漂浮 v1/v2/v5 评审便签；用于面对多轮 Code Review 保持平和心态。 |
+| 25 | `25-debut-stage.png` | 出道吧！ | 聚光灯下手持话筒眨眼比 V；用于技术大会分享、开源发声与个人履历亮相。 |
+| 26 | `26-ride-ai-bike.png` | 驾驭 AI！ | 骑着红黑自行车载着迷你 AI 机器人迎风疾驰；用于表达把 AI 当搭档提效的工程理念。 |
+| 27 | `27-open-source-together.png` | 一起开源！ | 戴圆框眼镜竖起大拇指手持红笔与勾满的清单；用于欢迎新贡献者与邀请社区共建。 |
+| 28 | `28-go-tonight.png` | 今晚就冲！ | 叉腰前指露虎牙爆发红色漫画冲击线；用于行动号召、马上开工或发起冲刺。 |
 
 ---
 

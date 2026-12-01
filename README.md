@@ -21,7 +21,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-E00818?style=for-the-badge" alt="Apache License 2.0"></a>
   <a href="docs/ip-guide.md"><img src="https://img.shields.io/badge/Version-v0.1_Draft-282828?style=for-the-badge" alt="Version v0.1 Draft"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Sticker_Spec-1%3A1_Square-483038?style=for-the-badge" alt="1:1 Square Sticker Spec"></a>
-  <a href="characters/missionhub-chan/README.md"><img src="https://img.shields.io/badge/Assets-20_Static_%2B_3_Animated-D80010?style=for-the-badge" alt="20 Static and 3 Animated Stickers"></a>
+  <a href="characters/missionhub-chan/README.md"><img src="https://img.shields.io/badge/Assets-28_Static_%2B_3_Animated-D80010?style=for-the-badge" alt="28 Static and 3 Animated Stickers"></a>
 </p>
 
 <p>
@@ -30,6 +30,7 @@
   <a href="characters/missionhub-chan/README.md#三linux-内核与驱动开发1214"><img src="https://img.shields.io/badge/Linux-315879?style=flat-square" alt="Linux 表情包"></a>
   <a href="characters/missionhub-chan/README.md#四zephyr-rtos-嵌入式开发1517"><img src="https://img.shields.io/badge/Zephyr-7A51C2?style=flat-square" alt="Zephyr 表情包"></a>
   <a href="characters/missionhub-chan/README.md#五yocto-构建系统1820"><img src="https://img.shields.io/badge/Yocto-168681?style=flat-square" alt="Yocto 表情包"></a>
+  <a href="characters/missionhub-chan/README.md#六开源社区与日常互动2128"><img src="https://img.shields.io/badge/Open_Source-B22600?style=flat-square" alt="开源社区表情包"></a>
 </p>
 
 <p><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
@@ -80,7 +81,7 @@
         <img src="https://img.shields.io/badge/高光黄-%23F8C030-F8C030?style=flat-square" alt="高光黄 #F8C030">
       </p>
       <p>
-        <a href="characters/missionhub-chan/README.md"><strong>进入角色图鉴（参考图 + 20 静态 + 3 动态）→</strong></a> &nbsp;·&nbsp;
+        <a href="characters/missionhub-chan/README.md"><strong>进入角色图鉴（参考图 + 28 静态 + 3 动态）→</strong></a> &nbsp;·&nbsp;
         <a href="characters/missionhub-chan/pets/README.md"><strong>Agent 桌面宠物套件（20 帧）→</strong></a> &nbsp;·&nbsp;
         <a href="docs/ip-guide.md">阅读完整设定文档</a> &nbsp;·&nbsp;
         <a href="characters/missionhub-chan/community/README.md">社区二创作品区</a>
@@ -130,9 +131,9 @@
   </tr>
 </table>
 
-### 🎨 静态表情精选（`static/` · `1254 × 1254 px` · 1:1）
+### 🎨 静态表情精选（`static/` · `1254 × 1254 px` / `1024 × 1024 px` · 1:1）
 
-覆盖 **Agent**、**日常开发**、**Linux**、**Zephyr**、**Yocto** 五大硬核技术场景：
+覆盖 **Agent**、**日常开发**、**Linux**、**Zephyr**、**Yocto** 与 **开源社区互动** 六大场景：
 
 | Agent 冲锋 | Agent 冲锋 | Agent 冲锋 | Agent 冲锋 |
 | :---: | :---: | :---: | :---: |
@@ -147,7 +148,7 @@
 | <a href="characters/missionhub-chan/static/15-dts-trouble.png"><img src="characters/missionhub-chan/static/15-dts-trouble.png" width="165" alt="又卡在 DTS"></a><br>**又卡在 DTS** | <a href="characters/missionhub-chan/static/17-west-build.png"><img src="characters/missionhub-chan/static/17-west-build.png" width="165" alt="west build 走起"></a><br>**west build 走起** | <a href="characters/missionhub-chan/static/18-bitbake-wait.png"><img src="characters/missionhub-chan/static/18-bitbake-wait.png" width="165" alt="BitBake 还在烤"></a><br>**BitBake 还在烤** | <a href="characters/missionhub-chan/static/20-one-line-rebuild.png"><img src="characters/missionhub-chan/static/20-one-line-rebuild.png" width="165" alt="改一行，编一天"></a><br>**改一行，编一天** |
 
 <details>
-<summary><strong>点击展开：查看其余 8 张 1:1 静态表情包（全套共 20 张）</strong></summary>
+<summary><strong>点击展开：查看其余 16 张 1:1 静态表情包（全套共 28 张）</strong></summary>
 
 <br>
 
@@ -158,6 +159,14 @@
 | 工程协作 | Linux 内核 | Zephyr RTOS | Yocto 构建 |
 | :---: | :---: | :---: | :---: |
 | <a href="characters/missionhub-chan/static/11-tests-pass.png"><img src="characters/missionhub-chan/static/11-tests-pass.png" width="165" alt="测试全绿！"></a><br>**测试全绿！** | <a href="characters/missionhub-chan/static/14-driver-start.png"><img src="characters/missionhub-chan/static/14-driver-start.png" width="165" alt="驱动，给我起！"></a><br>**驱动，给我起！** | <a href="characters/missionhub-chan/static/16-kconfig-off.png"><img src="characters/missionhub-chan/static/16-kconfig-off.png" width="165" alt="Kconfig 没开"></a><br>**Kconfig 没开** | <a href="characters/missionhub-chan/static/19-cache-gone.png"><img src="characters/missionhub-chan/static/19-cache-gone.png" width="165" alt="缓存没了"></a><br>**缓存没了** |
+
+| 开源社区与互动 | 开源社区与互动 | 开源社区与互动 | 开源社区与互动 |
+| :---: | :---: | :---: | :---: |
+| <a href="characters/missionhub-chan/static/21-so-bold.png"><img src="characters/missionhub-chan/static/21-so-bold.png" width="165" alt="你胆子真是肥嘟嘟"></a><br>**你胆子真是肥嘟嘟** | <a href="characters/missionhub-chan/static/22-atfa.png"><img src="characters/missionhub-chan/static/22-atfa.png" width="165" alt="ATFA"></a><br>**ATFA** | <a href="characters/missionhub-chan/static/23-where-to-start.png"><img src="characters/missionhub-chan/static/23-where-to-start.png" width="165" alt="从哪读起？"></a><br>**从哪读起？** | <a href="characters/missionhub-chan/static/24-capybara-zen.png"><img src="characters/missionhub-chan/static/24-capybara-zen.png" width="165" alt="稳如卡皮巴拉"></a><br>**稳如卡皮巴拉** |
+
+| 开源社区与互动 | 开源社区与互动 | 开源社区与互动 | 开源社区与互动 |
+| :---: | :---: | :---: | :---: |
+| <a href="characters/missionhub-chan/static/25-debut-stage.png"><img src="characters/missionhub-chan/static/25-debut-stage.png" width="165" alt="出道吧！"></a><br>**出道吧！** | <a href="characters/missionhub-chan/static/26-ride-ai-bike.png"><img src="characters/missionhub-chan/static/26-ride-ai-bike.png" width="165" alt="驾驭 AI！"></a><br>**驾驭 AI！** | <a href="characters/missionhub-chan/static/27-open-source-together.png"><img src="characters/missionhub-chan/static/27-open-source-together.png" width="165" alt="一起开源！"></a><br>**一起开源！** | <a href="characters/missionhub-chan/static/28-go-tonight.png"><img src="characters/missionhub-chan/static/28-go-tonight.png" width="165" alt="今晚就冲！"></a><br>**今晚就冲！** |
 
 </details>
 
