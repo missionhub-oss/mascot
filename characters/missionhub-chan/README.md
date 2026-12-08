@@ -65,7 +65,7 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
 | --- | --- | :---: | :---: | --- |
 | [`reference/`](reference/missionhub-chan-reference.png) | 角色标准参考图 | 原画幅 | 1 张 | PNG（8-bit RGB），`1122 × 1402 px`（正式形象 + Q 版形象） |
 | [`static/`](static/) | 静态表情包图 | **1:1** | 28 张 | PNG（8-bit RGB），`1254 × 1254 px` / `1024 × 1024 px` |
-| [`animated/`](animated/) | 动态表情包图 | **1:1** | 3 张 | GIF（GIF89a），`313 × 313 px` / `362 × 362 px` |
+| [`animated/`](animated/) | 动态表情包图 | **1:1** | 4 张 | GIF（GIF89a），`313 × 313 px` / `362 × 362 px` / `512 × 512 px` |
 | [`pets/`](pets/README.md) | Agent 桌面宠物套件 | **1:1** | 20 帧 + 7 动图 | 5×4 透明 WebP 图集、20 张 `256 × 256 px` PNG、7 组透明 GIF 与 ES Module 运行时 |
 | [`community/`](community/README.md) | 社区二创作品 | 表情包 **1:1** | 开放投稿 | 遵循 [Apache License 2.0](../../LICENSE) |
 
@@ -78,6 +78,7 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
 | <img src="animated/01-clapping.gif" width="140" alt="鼓掌欢呼动图"> | `01-clapping.gif` | `362 × 362 px` · 1:1 · 12 帧（1.20 s） | 开心大笑并举起双手轻快鼓掌。适用于欢迎新贡献者、PR 合入祝贺、发版里程碑与活动开场。 |
 | <img src="animated/02-surprised.gif" width="140" alt="惊喜双眼发光动图"> | `02-surprised.gif` | `362 × 362 px` · 1:1 · 12 帧（1.08 s） | 双眼亮起金色星芒、头顶冒出双感叹号 `!!` 惊喜张嘴。适用于眼前一亮、灵感迸发、发现绝妙方案或重大突破。 |
 | <img src="animated/03-dazed.gif" width="140" alt="呆萌放空动图"> | `03-dazed.gif` | `313 × 313 px` · 1:1 · 16 帧（2.40 s） | 半眯红宝石双眸、小嘴微张呆萌发呆。适用于大脑过载放空、读长日志愣神或漫长编译等待。 |
+| <img src="animated/04-angry.gif" width="140" alt="生气动图"> | `04-angry.gif` | `512 × 512 px` · 1:1 · 9 帧（1.26 s） | 眉头紧皱、表情生气的无文字循环动图，适用于构建失败、调试受挫或表达不满的场景。 |
 
 ---
 

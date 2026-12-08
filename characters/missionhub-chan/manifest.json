@@ -826,6 +826,32 @@
         "waiting",
         "gif"
       ]
+    },
+    {
+      "id": "animated-04-angry",
+      "kind": "animated",
+      "series": "v0.1-dev-pack",
+      "index": 4,
+      "category": "reaction",
+      "caption": "",
+      "filename": "04-angry.gif",
+      "path": "animated/04-angry.gif",
+      "format": "gif",
+      "animated": true,
+      "aspect_ratio": "1:1",
+      "width": 512,
+      "height": 512,
+      "frames": 9,
+      "fps": 7.1,
+      "duration_sec": 1.26,
+      "description": "眉头紧皱、表情生气的无文字循环动图，社区二创投稿，适用于构建失败、调试受挫或表达不满的场景。",
+      "tags": [
+        "reaction",
+        "angry",
+        "frustrated",
+        "community",
+        "gif"
+      ]
     }
   ]
 }
