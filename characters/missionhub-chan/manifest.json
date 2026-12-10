@@ -55,6 +55,7 @@
     "animations_dir": "pets/animations",
     "animation_count": 7,
     "runtime": "pets/runtime/missionhub-pet.mjs",
+    "room_runtime": "pets/runtime/missionhub-room-pet.mjs",
     "preview": "pets/runtime/preview.html",
     "description": "面向 Agent 桌面端的 20 帧全身 Q 版桌面宠物套件（单图集 WebP、20 张透明 PNG 单帧、7 组透明 GIF 与零依赖 ES Module 运行时）。"
   },

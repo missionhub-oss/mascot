@@ -34,6 +34,7 @@
 | [`frames/`](frames/) | 20 张独立 `256 × 256 px` 透明 PNG 单帧（`01-idle.png` 至 `20-sleep2.png`），便于原生端或 Shimeji 直接读取 |
 | [`animations/`](animations/) | 7 组独立 `256 × 256 px` 透明底循环 GIF，适合 VS Code Pets 与零脚本 `<img>` 挂件直接导入 |
 | [`runtime/missionhub-pet.mjs`](runtime/missionhub-pet.mjs) | 零依赖 ES Module 交互运行时，内置 60 FPS 画布渲染、物理重力、摸头/拖拽交互与 Agent 状态 API |
+| [`runtime/missionhub-room-pet.mjs`](runtime/missionhub-room-pet.mjs) | 3D 透视展厅空间运行时，支持梯形地坪深度缩放、跪坐起立、墙面投影拖拽与墙顶碰撞反弹 |
 | [`runtime/preview.html`](runtime/preview.html) | 本地交互预览页（在仓库根目录执行 `python3 -m http.server 8080` 后访问） |
 
 ## Agent 状态映射规范
@@ -90,6 +91,19 @@ onBeforeUnmount(() => pet?.destroy());
 </script>
 
 <template><span hidden></span></template>
+```
+
+需要嵌入单点透视 3D 舞台（如 MFCP 开源道场）时，可引入同一目录下的 `createMissionHubRoomPet`：
+
+```js
+import { createMissionHubRoomPet } from './runtime/missionhub-room-pet.mjs';
+
+const roomPet = createMissionHubRoomPet(stageViewportEl, {
+  variant: 'endfield',
+  perspective: 760,
+  backZ: 380,
+  originYRatio: 0.41,
+});
 ```
 
 ### VS Code Pets / 轻量图片挂件

@@ -124,6 +124,7 @@
   },
   "runtime": {
     "web_esm": "../runtime/missionhub-pet.mjs",
+    "web_room_esm": "../runtime/missionhub-room-pet.mjs",
     "preview": "../runtime/preview.html"
   }
 }
