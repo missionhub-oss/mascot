@@ -24,7 +24,29 @@
     ],
     "description": "MissionHub 娘官方核心参考图，包含正比正式全身形象与 2 头身 Q 版全身形象。"
   },
+  "variants": {
+    "classic": {
+      "name_zh": "经典版",
+      "name_en": "Classic",
+      "reference": "reference/missionhub-chan-reference.png"
+    },
+    "endfield": {
+      "name_zh": "Endfield 战术剑道版",
+      "name_en": "Endfield Tactical Kendo",
+      "reference": "variants/endfield/reference/missionhub-chan-endfield-reference.png"
+    }
+  },
   "pets": {
+    "variants": {
+      "classic": {
+        "manifest": "pets/pet.json",
+        "readme": "pets/README.md"
+      },
+      "endfield": {
+        "manifest": "pets/endfield/pet.json",
+        "readme": "pets/endfield/README.md"
+      }
+    },
     "manifest": "pets/pet.json",
     "readme": "pets/README.md",
     "atlas": "pets/atlas/pet-sprites.webp",

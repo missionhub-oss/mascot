@@ -32,7 +32,7 @@
   <a href="docs/ip-guide.md">IP Guide (ZH)</a> ·
   <a href="docs/usage-guidelines.md">Usage Guidelines (ZH)</a> ·
   <a href="CONTRIBUTING.md">Contributing Guide (ZH)</a> ·
-  <a href="tools/README.md">Tools Roadmap</a>
+  <a href="tools/README.md">Asset Tools</a>
 </p>
 
 </div>
@@ -81,6 +81,10 @@ Welcome to the **MissionHub Open Source Community Mascot Repository** (`missionh
   </tr>
 </table>
 
+## Desktop Pets
+
+[Endfield Tactical Kendo](characters/missionhub-chan/variants/endfield/reference/missionhub-chan-endfield-reference.png) pairs MissionHub-chan's red hair bow and kendo uniform with orange-accented tactical gear and an electronic shinai. The [Endfield kit](characters/missionhub-chan/pets/endfield/) includes 20 transparent PNG frames, a WebP atlas and seven animated GIFs. The MissionHub website and MFCP can use the same runtime and select either Classic or Endfield with the `variant` option. See the [animation gallery and integration examples](characters/missionhub-chan/pets/README.md).
+
 ## Sticker Showcase
 
 Every sticker follows a strict **1:1 square aspect ratio** organized cleanly into `static/` and `animated/` per character.
@@ -105,7 +109,7 @@ Each IP character lives under `characters/<ip-slug>/` with dedicated `static/` (
 | [`docs/ip-guide.md`](docs/ip-guide.md) | Character background, visual breakdown, sampled color palette, and v0.1 roadmap |
 | [`docs/usage-guidelines.md`](docs/usage-guidelines.md) | Apache 2.0 rights & obligations, attribution templates, trademark boundaries, and community etiquette |
 | [`characters/missionhub-chan/`](characters/missionhub-chan/README.md) | MissionHub-chan hub containing `reference/` (standard &amp; chibi sheet), `static/` (1:1), `animated/` (1:1), `manifest.json`, and `community/` |
-| [`tools/README.md`](tools/README.md) | Planned creation, validation, and multi-platform export tools |
+| [`tools/README.md`](tools/README.md) | Generate and validate desktop pet frames, atlases and GIFs from pose sheets |
 
 ## License & Contributions
 
