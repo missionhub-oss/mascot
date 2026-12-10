@@ -18,8 +18,9 @@
 const CELL = 256;
 const COLS = 5;
 const STYLE_ID = 'missionhub-pet-runtime-style';
+const DEFAULT_ARIA_LABEL = 'MissionHub-chan Desktop Pet';
 
-const FRAME = {
+export const PET_FRAMES = Object.freeze({
   idle: 0,
   idle_blink: 1,
   curious: 2,
@@ -40,19 +41,54 @@ const FRAME = {
   dangling2: 17,
   sleep: 18,
   sleep2: 19,
+});
+
+export const PET_VARIANTS = {
+  classic: {
+    atlasUrl: new URL('../atlas/pet-sprites.webp', import.meta.url).href,
+    accentColor: '#E00818',
+    fxPalette: ['#E00818', '#E84C22', '#D98A1A'],
+    fxSymbols: {
+      click: ['✦', '♪', '♥'],
+      strike: ['✦', '★', '✦'],
+      spin: ['★', '✦', '♪'],
+      pat: ['♥', '✦', '♪'],
+      wave: ['♪'],
+      combo: ['!', '✦', '★'],
+      wake: ['✦', '♪'],
+      land: ['✦', '♪'],
+    },
+    zzzColor: '#555555',
+    shadowColor: 'rgba(17, 17, 17, 0.42)',
+  },
+  endfield: {
+    atlasUrl: new URL('../endfield/atlas/pet-sprites.webp', import.meta.url).href,
+    accentColor: '#E84C22',
+    fxPalette: ['#E84C22', '#FF6B3D', '#FFB38A'],
+    fxSymbols: {
+      click: ['✦', '◆', '▸'],
+      strike: ['⚡', '✦', '◆'],
+      spin: ['◆', '✦', '⚡'],
+      pat: ['♥', '✦', '◆'],
+      wave: ['✦', '▸'],
+      combo: ['⚡', '!', '◆'],
+      wake: ['✦', '▸'],
+      land: ['◆', '✦'],
+    },
+    zzzColor: '#7A7D85',
+    shadowColor: 'rgba(14, 15, 18, 0.48)',
+  },
 };
 
 const WALK_SEQ = ['walk1', 'walk_pass1', 'walk2', 'walk_pass2'];
-
-function injectStyles() {
-  if (document.getElementById(STYLE_ID)) return;
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = `
+const stylesByDocument = new WeakMap();
+const STYLES = `
 .mh-pet-layer {
+  --mh-pet-body-shadow: drop-shadow(0 6px 12px rgba(17, 17, 17, 0.22));
+  --mh-pet-particle-shadow: 0 1px 2px rgba(17, 17, 17, 0.38), 0 2px 6px rgba(255, 255, 255, 0.92);
   position: fixed;
   inset: 0;
-  z-index: 9000;
+  z-index: var(--mh-pet-z-index, 9000);
   pointer-events: none;
   overflow: hidden;
   user-select: none;
@@ -62,16 +98,29 @@ function injectStyles() {
   position: absolute;
 }
 .mh-pet-layer.is-dragging {
-  z-index: 9100;
+  z-index: calc(var(--mh-pet-z-index, 9000) + 100);
+}
+.mh-pet-layer[data-theme="dark"] {
+  --mh-pet-body-shadow: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.74)) drop-shadow(0 0 1px rgba(229, 235, 255, 0.45));
+  --mh-pet-particle-shadow: 0 1px 2px #0E0F12, 0 0 5px #0E0F12;
+}
+.mh-pet-layer[data-legacy-mount] ~ :is(.pet-shadow, .pet-mover) {
+  display: none;
+}
+.mascot-pet:has(> .mh-pet-layer[data-legacy-mount].is-dragging) {
+  z-index: 80;
 }
 .mh-pet-shadow {
   position: absolute;
   left: 0;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(17, 17, 17, 0.42) 0%, rgba(17, 17, 17, 0.12) 55%, transparent 74%);
+  background: radial-gradient(ellipse at center, var(--mh-pet-shadow-color) 0%, rgba(17, 17, 17, 0.12) 55%, transparent 74%);
   transform-origin: center center;
   will-change: transform, opacity;
   pointer-events: none;
+}
+.mh-pet-layer[data-theme="dark"] .mh-pet-shadow {
+  background: radial-gradient(ellipse at center, var(--mh-pet-shadow-color) 0%, rgba(0, 0, 0, 0.36) 42%, rgba(172, 183, 213, 0.30) 58%, transparent 74%);
 }
 .mh-pet-mover {
   position: absolute;
@@ -97,7 +146,7 @@ function injectStyles() {
   will-change: transform;
 }
 .mh-pet-body:focus-visible {
-  outline: 2px solid #E00818;
+  outline: 2px solid var(--mh-pet-accent);
   outline-offset: 6px;
   border-radius: 16px;
 }
@@ -109,11 +158,13 @@ function injectStyles() {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  filter: drop-shadow(0 6px 12px rgba(17, 17, 17, 0.22));
+  filter: var(--mh-pet-body-shadow);
   transition: filter 180ms ease-out;
 }
-.mh-pet-body:hover .mh-pet-canvas {
-  filter: drop-shadow(0 10px 18px rgba(224, 8, 24, 0.26));
+@supports (color: color-mix(in srgb, red 26%, transparent)) {
+  .mh-pet-body:hover .mh-pet-canvas {
+    filter: var(--mh-pet-body-shadow) drop-shadow(0 5px 9px color-mix(in srgb, var(--mh-pet-accent) 26%, transparent));
+  }
 }
 .mh-pet-fx {
   position: absolute;
@@ -126,22 +177,24 @@ function injectStyles() {
   position: absolute;
   font-size: 16px;
   font-weight: 700;
-  color: #E00818;
-  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.92);
+  color: var(--mh-pet-spark-color, var(--mh-pet-accent));
+  text-shadow: var(--mh-pet-particle-shadow);
   pointer-events: none;
   animation: mh-pet-spark-fly 780ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
-.mh-pet-spark:nth-child(even) { color: #E84C22; }
-.mh-pet-spark:nth-child(3n) { color: #D98A1A; }
 .mh-pet-zzz {
   position: absolute;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 14px;
   font-weight: 700;
-  color: #555;
-  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+  color: var(--mh-pet-zzz-color);
+  text-shadow: var(--mh-pet-particle-shadow);
   pointer-events: none;
   animation: mh-pet-zzz-float 1550ms ease-out forwards;
+}
+.mh-pet-layer[data-theme="dark"] .mh-pet-zzz {
+  color: #DDE1EB;
+  color: color-mix(in srgb, var(--mh-pet-zzz-color) 35%, white);
 }
 @keyframes mh-pet-spark-fly {
   0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
@@ -153,34 +206,51 @@ function injectStyles() {
   25% { opacity: 0.9; }
   100% { opacity: 0; transform: translate(calc(-50% + 16px), -42px) scale(1.15); }
 }`;
-  document.head.appendChild(style);
+
+function retainStyles(document) {
+  let entry = stylesByDocument.get(document);
+  if (!entry) {
+    const element = document.createElement('style');
+    element.id = STYLE_ID;
+    element.textContent = STYLES;
+    document.head.appendChild(element);
+    entry = { element, count: 0 };
+    stylesByDocument.set(document, entry);
+  }
+  entry.count += 1;
+  return () => {
+    entry.count -= 1;
+    if (entry.count === 0) {
+      entry.element.remove();
+      stylesByDocument.delete(document);
+    }
+  };
 }
 
 export function createMissionHubPet(container = document.body, options = {}) {
-  injectStyles();
-
-  const atlasUrl = options.atlasUrl || new URL('../atlas/pet-sprites.webp', import.meta.url).href;
-  const size = Math.max(64, Number(options.size) || 132);
-  const floorOffset = Number.isFinite(options.floorOffset) ? options.floorOffset : 20;
-  const contained = container !== document.body && container !== document.documentElement;
-  const ariaLabel = options.ariaLabel || 'MissionHub-chan Desktop Pet';
+  const document = container.ownerDocument;
+  const window = document.defaultView;
+  const { performance } = window;
+  const releaseStyles = retainStyles(document);
+  const desktopSize = Math.max(64, Number(options.size) || 132);
+  const mobileSize = Math.max(64, Number(options.mobileSize) || desktopSize);
+  const desktopFloor = Number.isFinite(options.floorOffset) ? options.floorOffset : 20;
+  const mobileFloor = Number.isFinite(options.mobileFloorOffset) ? options.mobileFloorOffset : desktopFloor;
+  const contained = options.contained ?? (container !== document.body && container !== document.documentElement);
+  const mobile = window.matchMedia('(max-width: 760px)');
+  let size = mobile.matches ? mobileSize : desktopSize;
+  let floorOffset = mobile.matches ? mobileFloor : desktopFloor;
 
   const layer = document.createElement('div');
   layer.className = `mh-pet-layer${contained ? ' is-contained' : ''}`;
-  layer.setAttribute('aria-label', ariaLabel);
+  if (options.zIndex != null) layer.style.setProperty('--mh-pet-z-index', options.zIndex);
 
   const shadow = document.createElement('div');
   shadow.className = 'mh-pet-shadow';
   shadow.setAttribute('aria-hidden', 'true');
-  shadow.style.width = `${size}px`;
-  shadow.style.height = `${Math.round(size * 0.12)}px`;
-  shadow.style.bottom = `${Math.max(0, floorOffset - 5)}px`;
 
   const mover = document.createElement('div');
   mover.className = 'mh-pet-mover';
-  mover.style.width = `${size}px`;
-  mover.style.height = `${size}px`;
-  mover.style.bottom = `${floorOffset}px`;
 
   const fxLayer = document.createElement('div');
   fxLayer.className = 'mh-pet-fx';
@@ -189,9 +259,6 @@ export function createMissionHubPet(container = document.body, options = {}) {
   const body = document.createElement('button');
   body.type = 'button';
   body.className = 'mh-pet-body';
-  body.style.width = `${size}px`;
-  body.style.height = `${size}px`;
-  body.setAttribute('aria-label', ariaLabel);
 
   const canvas = document.createElement('canvas');
   canvas.className = 'mh-pet-canvas';
@@ -208,8 +275,19 @@ export function createMissionHubPet(container = document.body, options = {}) {
 
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
   const GRAVITY = 1580;
   const EDGE_PAD = 16;
+
+  function applySize() {
+    size = mobile.matches ? mobileSize : desktopSize;
+    floorOffset = mobile.matches ? mobileFloor : desktopFloor;
+    shadow.style.width = mover.style.width = body.style.width = `${size}px`;
+    mover.style.height = body.style.height = `${size}px`;
+    shadow.style.height = `${Math.round(size * 0.12)}px`;
+    shadow.style.bottom = `${Math.max(0, floorOffset - 5)}px`;
+    mover.style.bottom = `${floorOffset}px`;
+  }
 
   function boundsWidth() {
     return contained ? container.clientWidth || window.innerWidth : window.innerWidth;
@@ -224,16 +302,18 @@ export function createMissionHubPet(container = document.body, options = {}) {
     return Math.min(maxX(), Math.max(EDGE_PAD, val));
   }
 
-  // Sprite atlas loader
-  const atlas = new Image();
-  let atlasReady = false;
+  let atlas = null;
+  let pendingAtlas = null;
+  let appearance = PET_VARIANTS.classic;
+  let naturalFacing = -1;
   let lastDrawn = -1;
   let currentFrame = 'idle';
+  let themeObserver = null;
 
   function drawFrame(name) {
-    const idx = FRAME[name] ?? 0;
-    layer.dataset.pose = name;
-    if (!atlasReady || idx === lastDrawn || !ctx) return;
+    const idx = PET_FRAMES[name] ?? 0;
+    if (layer.dataset.pose !== name) layer.dataset.pose = name;
+    if (!atlas || idx === lastDrawn || !ctx) return;
     lastDrawn = idx;
     const col = idx % COLS;
     const row = Math.floor(idx / COLS);
@@ -241,12 +321,99 @@ export function createMissionHubPet(container = document.body, options = {}) {
     ctx.drawImage(atlas, col * CELL, row * CELL, CELL, CELL, 0, 0, CELL, CELL);
   }
 
-  atlas.onload = () => {
-    atlasReady = true;
-    lastDrawn = -1;
-    drawFrame(currentFrame);
-  };
-  atlas.src = atlasUrl;
+  function cancelAtlasLoad() {
+    if (!pendingAtlas) return;
+    pendingAtlas.onload = pendingAtlas.onerror = null;
+    pendingAtlas.removeAttribute('src');
+    pendingAtlas = null;
+  }
+
+  function setVariant(name, overrides = {}) {
+    if (destroyed) return;
+    const variant = Object.hasOwn(PET_VARIANTS, name) ? name : 'classic';
+    const preset = PET_VARIANTS[variant];
+    const next = {
+      fxSymbols: { ...preset.fxSymbols, ...overrides.fxSymbols },
+      fxPalette: overrides.fxPalette?.length ? overrides.fxPalette : preset.fxPalette,
+    };
+    const facingOverride = overrides.naturalFacing ?? options.naturalFacing;
+    const applyAppearance = () => {
+      appearance = next;
+      naturalFacing = facingOverride === 'right' || facingOverride === 1 ? 1 : -1;
+      layer.dataset.variant = variant;
+      layer.style.setProperty('--mh-pet-accent', overrides.accentColor ?? preset.accentColor);
+      layer.style.setProperty('--mh-pet-zzz-color', overrides.zzzColor ?? preset.zzzColor);
+      layer.style.setProperty('--mh-pet-shadow-color', overrides.shadowColor ?? preset.shadowColor);
+    };
+
+    let url;
+    try {
+      url = new URL(overrides.atlasUrl || preset.atlasUrl, document.baseURI).href;
+    } catch {
+      cancelAtlasLoad();
+      if (!atlas) applyAppearance();
+      return;
+    }
+    if (!atlas || atlas.src === url) applyAppearance();
+    if (atlas?.src === url) {
+      cancelAtlasLoad();
+      return;
+    }
+
+    // Keep the current pose and appearance visible while the replacement loads.
+    const loadingUrl = pendingAtlas?.src === url;
+    if (!loadingUrl) {
+      cancelAtlasLoad();
+      pendingAtlas = new window.Image();
+    }
+    const image = pendingAtlas;
+    image.onload = () => {
+      pendingAtlas = null;
+      image.onload = image.onerror = null;
+      atlas = image;
+      applyAppearance();
+      lastDrawn = -1;
+      drawFrame(currentFrame);
+    };
+    image.onerror = cancelAtlasLoad;
+    if (!loadingUrl) image.src = url;
+  }
+
+  function updateAutoTheme() {
+    const theme = document.documentElement.dataset.theme;
+    layer.dataset.theme = theme === 'light' || theme === 'dark' ? theme : (darkScheme.matches ? 'dark' : 'light');
+  }
+
+  function stopAutoTheme() {
+    if (!themeObserver) return;
+    themeObserver.disconnect();
+    themeObserver = null;
+    if (darkScheme.removeEventListener) darkScheme.removeEventListener('change', updateAutoTheme);
+    else darkScheme.removeListener(updateAutoTheme);
+  }
+
+  function setTheme(theme) {
+    if (destroyed) return;
+    if (theme === 'light' || theme === 'dark') {
+      stopAutoTheme();
+      layer.dataset.theme = theme;
+      return;
+    }
+    if (!themeObserver) {
+      themeObserver = new window.MutationObserver(updateAutoTheme);
+      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+      if (darkScheme.addEventListener) darkScheme.addEventListener('change', updateAutoTheme);
+      else darkScheme.addListener(updateAutoTheme);
+    }
+    updateAutoTheme();
+  }
+
+  function setAriaLabel(label) {
+    if (destroyed) return;
+    const ariaLabel = label || DEFAULT_ARIA_LABEL;
+    layer.setAttribute('aria-label', ariaLabel);
+    body.setAttribute('aria-label', ariaLabel);
+  }
 
   let x = clampX(boundsWidth() - size - 36);
   let y = 0;
@@ -305,6 +472,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
   let rafId = 0;
   let lastNow = 0;
   let destroyed = false;
+  const fxTimers = new Set();
 
   function setFrame(name) {
     currentFrame = name;
@@ -316,12 +484,15 @@ export function createMissionHubPet(container = document.body, options = {}) {
     scaleY = sy;
   }
 
-  function spawnFx(symbols, count = 4, offsetY = -Math.round(size * 0.56), driftUp = true) {
-    if (reducedMotion.matches) return;
+  function spawnFx(effect, count = 4, offsetY = -Math.round(size * 0.56), driftUp = true) {
+    const symbols = typeof effect === 'string' ? appearance.fxSymbols[effect] : effect;
+    if (!symbols?.length || reducedMotion.matches) return;
+    const { fxPalette } = appearance;
     for (let i = 0; i < count; i++) {
       const node = document.createElement('span');
       node.className = driftUp ? 'mh-pet-spark' : 'mh-pet-zzz';
       node.textContent = symbols[i % symbols.length];
+      if (driftUp) node.style.setProperty('--mh-pet-spark-color', fxPalette[i % fxPalette.length]);
       const spread = (i - (count - 1) / 2) * 18 + (Math.random() - 0.5) * 12;
       node.style.left = `calc(50% + ${spread.toFixed(1)}px)`;
       node.style.top = `${offsetY + (Math.random() - 0.5) * 10}px`;
@@ -329,7 +500,11 @@ export function createMissionHubPet(container = document.body, options = {}) {
       node.style.setProperty('--dy', `${(-38 - Math.random() * 26).toFixed(1)}px`);
       node.style.setProperty('--rot', `${((Math.random() - 0.5) * 30).toFixed(1)}deg`);
       fxLayer.appendChild(node);
-      window.setTimeout(() => node.remove(), driftUp ? 820 : 1600);
+      const timer = window.setTimeout(() => {
+        fxTimers.delete(timer);
+        node.remove();
+      }, driftUp ? 820 : 1600);
+      fxTimers.add(timer);
     }
   }
 
@@ -389,6 +564,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
   }
 
   function setAgentState(next) {
+    if (destroyed) return;
     const valid = ['idle', 'thinking', 'working', 'tool_call', 'success', 'error', 'waiting', 'sleeping'];
     agentState = valid.includes(next) ? next : 'idle';
     layer.dataset.agentState = agentState;
@@ -417,18 +593,18 @@ export function createMissionHubPet(container = document.body, options = {}) {
       startKendoStrike(now, facing * 190);
     } else if (agentState === 'success') {
       startJumpArc(now, 470, 0, false, 'happy', false);
-      spawnFx(['✦', '♪', '♥'], 6);
+      spawnFx('click', 6);
     } else if (agentState === 'error') {
       startJumpArc(now, 420, -facing * 60, false, 'strike', true);
       setFrame('dangling');
-      spawnFx(['!', '✦'], 5);
+      spawnFx('combo', 5);
     } else if (agentState === 'waiting') {
       state = 'agent_waiting';
       stateStartedAt = now;
       vx = 0;
       y = 0;
       setFrame('idle_wave');
-      spawnFx(['♪'], 2);
+      spawnFx('wave', 2);
     } else if (agentState === 'sleeping') {
       state = 'sleep';
       stateStartedAt = now;
@@ -441,21 +617,25 @@ export function createMissionHubPet(container = document.body, options = {}) {
   }
 
   function trigger(action) {
+    if (destroyed) return;
     const now = performance.now();
     lastInteractAt = now;
     if (action === 'jump') startJumpArc(now, 500, 0, false, 'happy', false);
     else if (action === 'strike') startKendoStrike(now, facing * 200);
-    else if (action === 'wave') enterEmote('wave', 1500, now);
+    else if (action === 'wave') {
+      enterEmote('wave', 1500, now);
+      spawnFx('wave', 2);
+    }
     else if (action === 'happy') {
       enterEmote('happy', 1800, now);
-      spawnFx(['♥', '✦', '♪'], 5);
+      spawnFx('pat', 5);
     }
   }
 
   function performClick(now) {
     lastInteractAt = now;
     rapidClicks += 1;
-    clearTimeout(rapidTimer);
+    window.clearTimeout(rapidTimer);
     rapidTimer = window.setTimeout(() => {
       rapidClicks = 0;
     }, 2200);
@@ -471,7 +651,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
       queuedHop = false;
       startJumpArc(now, 520, (Math.random() - 0.5) * 140, false, 'strike', true);
       setFrame('dangling');
-      spawnFx(['!', '✦', '★'], 7);
+      spawnFx('combo', 7);
       return;
     }
 
@@ -481,17 +661,17 @@ export function createMissionHubPet(container = document.body, options = {}) {
 
     if (step === 0) {
       startJumpArc(now, 515, 0, false, 'happy', false);
-      spawnFx(['✦', '♪', '♥'], 5);
+      spawnFx('click', 5);
     } else if (step === 1) {
       facing = x > boundsWidth() * 0.65 ? -1 : 1;
       startKendoStrike(now, facing * 220);
     } else if (step === 2) {
       startJumpArc(now, 505, facing * 75, true, 'wave', false);
-      spawnFx(['★', '✦', '♪'], 5);
+      spawnFx('spin', 5);
     } else {
       queuedHop = true;
       startJumpArc(now, 355, facing * 26, false, 'happy', false);
-      spawnFx(['♥', '♪', '✦'], 5);
+      spawnFx('pat', 5);
     }
   }
 
@@ -501,16 +681,18 @@ export function createMissionHubPet(container = document.body, options = {}) {
     const rect = contained ? container.getBoundingClientRect() : { left: 0, top: 0 };
     pointer.x = event.clientX - rect.left;
     pointer.y = event.clientY - rect.top;
-    pointer.active = true;
+    pointer.active = !contained || (
+      pointer.x >= 0 && pointer.x < boundsWidth() && pointer.y >= 0 && pointer.y < boundsHeight()
+    );
     pointer.lastMove = performance.now();
 
-    if (state === 'sleep' && agentState !== 'sleeping') {
+    if (pointer.active && state === 'sleep' && agentState !== 'sleeping') {
       const cx = x + size * 0.5;
       const cy = boundsHeight() - floorOffset - size * 0.5;
       if (Math.hypot(pointer.x - cx, pointer.y - cy) < 170) {
         lastInteractAt = pointer.lastMove;
         startJumpArc(pointer.lastMove, 310, 0, false, 'wave', false);
-        spawnFx(['✦', '♪'], 3);
+        spawnFx('wake', 3);
       }
     }
   };
@@ -522,7 +704,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
       hoverWaveCooldown = now + 4500;
       lastInteractAt = now;
       enterEmote('wave', 1200, now);
-      spawnFx(['♪'], 2);
+      spawnFx('wave', 2);
     }
   };
 
@@ -573,7 +755,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
         const dir = delta > 0 ? 1 : -1;
         if (patDir !== 0 && dir !== patDir) {
           patFlips += 1;
-          clearTimeout(patResetTimer);
+          window.clearTimeout(patResetTimer);
           patResetTimer = window.setTimeout(() => {
             patFlips = 0;
             patDir = 0;
@@ -585,7 +767,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
             lastInteractAt = now;
             triggerSquash(1.18, 0.84);
             enterEmote('happy', 2000, now);
-            spawnFx(['♥', '✦', '♪'], 6);
+            spawnFx('pat', 6);
           }
         }
         patDir = dir;
@@ -650,7 +832,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
       landEmote = 'happy';
       setFrame('crouch');
       triggerSquash(1.18, 0.84);
-      spawnFx(['✦', '♪'], 4);
+      spawnFx('land', 4);
     }
   };
 
@@ -670,19 +852,23 @@ export function createMissionHubPet(container = document.body, options = {}) {
   };
 
   const onResize = () => {
+    applySize();
     x = clampX(x);
+    walkTargetX = clampX(walkTargetX);
   };
 
   const onVisibility = () => {
     if (document.hidden) {
-      cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(rafId);
       rafId = 0;
     } else if (!destroyed && !rafId) {
       lastNow = 0;
-      rafId = requestAnimationFrame(tick);
+      rafId = window.requestAnimationFrame(tick);
     }
   };
 
+  const resizeObserver = contained && window.ResizeObserver ? new window.ResizeObserver(onResize) : null;
+  resizeObserver?.observe(container);
   window.addEventListener('pointermove', onWindowPointerMove, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibility);
@@ -752,7 +938,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
             startKendoStrike(now, facing * 90);
           } else {
             enterEmote('wave', 1400, now);
-            spawnFx(['♪'], 2);
+            spawnFx('wave', 2);
           }
         }
       } else if (state === 'agent_thinking') {
@@ -803,7 +989,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
               if (state === 'follow') {
                 facing = pointerDx >= 0 ? 1 : -1;
                 enterEmote('happy', 1350, now);
-                spawnFx(['✦', '♪'], 2);
+                spawnFx('wake', 2);
               } else {
                 enterIdle(now, 3200, 6800);
               }
@@ -844,7 +1030,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
             queuedHop = false;
             facing = -facing;
             startJumpArc(now, 365, facing * 24, false, 'happy', true);
-            spawnFx(['✦', '♪'], 3);
+            spawnFx('land', 3);
           } else if (landEmote === 'strike') {
             startKendoStrike(now, facing * 130);
           } else {
@@ -868,7 +1054,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
           targetScaleY = 0.94;
           if (!strikeSparked) {
             strikeSparked = true;
-            spawnFx(['✦', '★', '✦'], 6);
+            spawnFx('strike', 6);
           }
         } else {
           setFrame('swing_follow');
@@ -899,7 +1085,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
         targetScaleX = 1;
         targetScaleY = 1;
         if (now >= stateUntil) {
-          if (agentState === 'success') agentState = 'idle';
+          if (agentState === 'success') layer.dataset.agentState = agentState = 'idle';
           enterIdle(now, 3000, 6400);
         }
       } else if (state === 'jump' || state === 'fall') {
@@ -942,7 +1128,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
           stateUntil = now + 95;
           setFrame('crouch');
           triggerSquash(1.22, 0.78);
-          if (impact > 340) spawnFx(['✦', '♪'], 4, -24);
+          if (impact > 340) spawnFx('land', 4, -24);
         }
       } else if (state === 'sleep') {
         const elapsed = now - stateStartedAt;
@@ -953,7 +1139,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
         targetScaleY = 1 - Math.sin(now * 0.0024) * 0.02;
         if (now >= fxPulseAt) {
           fxPulseAt = now + 1850;
-          spawnFx(['z', 'Z'], 1, -Math.round(size * 0.58), false);
+          spawnFx([currentFrame === 'sleep' ? 'z' : 'Z'], 1, -Math.round(size * 0.58), false);
         }
       } else if (state === 'drag') {
         const elapsed = now - stateStartedAt;
@@ -968,7 +1154,7 @@ export function createMissionHubPet(container = document.body, options = {}) {
       tiltDeg += (targetTiltDeg - tiltDeg) * Math.min(1, dt * 12);
     }
 
-    const flip = -facing;
+    const flip = facing * naturalFacing;
     mover.style.transform = `translate3d(${x.toFixed(1)}px, ${(-y).toFixed(1)}px, 0)`;
     body.style.transform = `rotate(${(tiltDeg + spinDeg).toFixed(1)}deg) scale(${(scaleX * flip).toFixed(3)}, ${scaleY.toFixed(3)})`;
 
@@ -976,21 +1162,38 @@ export function createMissionHubPet(container = document.body, options = {}) {
     shadow.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scaleX(${heightRatio.toFixed(3)}) scaleY(${(0.75 + heightRatio * 0.25).toFixed(3)})`;
     shadow.style.opacity = (0.14 + heightRatio * 0.28).toFixed(3);
 
-    rafId = requestAnimationFrame(tick);
+    rafId = window.requestAnimationFrame(tick);
   }
 
   layer.dataset.pose = 'idle';
   layer.dataset.agentState = 'idle';
-  rafId = requestAnimationFrame(tick);
+  applySize();
+  setAriaLabel(options.ariaLabel);
+  setTheme(options.theme);
+  setVariant(options.variant, options);
+  onVisibility();
 
   return {
     element: layer,
     setAgentState,
     trigger,
+    setVariant,
+    setTheme,
+    setAriaLabel,
     getState: () => ({ agentState, state, pose: currentFrame }),
     destroy() {
+      if (destroyed) return;
       destroyed = true;
-      cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(rapidTimer);
+      window.clearTimeout(patResetTimer);
+      for (const timer of fxTimers) window.clearTimeout(timer);
+      fxTimers.clear();
+      fxLayer.replaceChildren();
+      cancelAtlasLoad();
+      atlas = null;
+      stopAutoTheme();
+      resizeObserver?.disconnect();
       window.removeEventListener('pointermove', onWindowPointerMove);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
@@ -1003,6 +1206,29 @@ export function createMissionHubPet(container = document.body, options = {}) {
       body.removeEventListener('click', onBodyClick);
       body.removeEventListener('keydown', onBodyKeyDown);
       layer.remove();
+      releaseStyles();
     },
   };
+}
+
+export function initMissionHubPetElement(rootEl, options = {}) {
+  if (!rootEl) return;
+  // Existing website markup stays available until the shared runtime mounts.
+  const legacyBody = rootEl.querySelector(':scope > .pet-mover > .pet-body');
+  const label = legacyBody?.getAttribute('aria-label') || rootEl.getAttribute('aria-label');
+  const controller = createMissionHubPet(rootEl, {
+    ...(legacyBody && { contained: false, floorOffset: 50, mobileSize: 100, mobileFloorOffset: 18 }),
+    ariaLabel: label,
+    ...options,
+  });
+  if (legacyBody) {
+    const i18nKey = legacyBody.getAttribute('data-i18n-aria-label');
+    if (i18nKey && options.ariaLabel == null) {
+      controller.element.setAttribute('data-i18n-aria-label', i18nKey);
+      controller.element.querySelector('.mh-pet-body').setAttribute('data-i18n-aria-label', i18nKey);
+    }
+    controller.element.dataset.legacyMount = '';
+    rootEl.prepend(controller.element);
+  }
+  return controller;
 }
