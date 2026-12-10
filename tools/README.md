@@ -1,7 +1,12 @@
-# 制作工具（规划中）
+# 制作工具
 
-> [!NOTE]
-> 当前仓库处于 **v0.1 草稿样稿阶段**，`tools/` 目录预留给后续陆续发布的吉祥物制作与自动化检验工具。
+## 桌面宠物素材打包
+
+[pack-pet-sprites.mjs](pack-pet-sprites.mjs) 按[经典版清单](../characters/missionhub-chan/pets/pet.json)中的帧序和动画时长，从四张绿底原图生成 20 张透明 PNG、5 × 4 的 WebP 图集和 7 段 GIF。每张原图从左到右排列五个姿势。
+
+在仓库根目录运行 `node tools/pack-pet-sprites.mjs [原图目录] [输出目录]`。默认从 `.pet-build/` 读取 `row1.jpg` 至 `row4.jpg`，将结果写入 [Endfield 套件](../characters/missionhub-chan/pets/endfield/)，覆盖同名图片。工具校验尺寸、透明度与 GIF 帧时长，并将深浅背景预览图写回原图目录。
+
+需要 Node.js、支持 `libwebp` 编码的 FFmpeg 和 ffprobe。可用 `FFMPEG` 与 `FFPROBE` 环境变量指定可执行文件。
 
 ## 规划方向
 

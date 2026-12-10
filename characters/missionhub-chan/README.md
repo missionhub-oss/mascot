@@ -59,6 +59,10 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
   </tr>
 </table>
 
+## Endfield 战术剑道版
+
+Endfield 版沿用经典版的红色发饰和剑道服，配上带橙色细节的战术装备与电子竹剑。绘制角色时可查阅[战术剑道版参考图](variants/endfield/reference/missionhub-chan-endfield-reference.png)。[桌面宠物套件](pets/endfield/)收录了这一造型的 20 张单帧、透明图集和 7 段动画。
+
 ## 目录与资产规格
 
 | 目录 | 资产类型 | 比例要求 | 当前数量 | 格式与实测分辨率 |
@@ -66,7 +70,7 @@ MissionHub 娘（M 娘 / MH 娘）的原始图形起点是 **MissionHub 社区�
 | [`reference/`](reference/missionhub-chan-reference.png) | 角色标准参考图 | 原画幅 | 1 张 | PNG（8-bit RGB），`1122 × 1402 px`（正式形象 + Q 版形象） |
 | [`static/`](static/) | 静态表情包图 | **1:1** | 28 张 | PNG（8-bit RGB），`1254 × 1254 px` / `1024 × 1024 px` |
 | [`animated/`](animated/) | 动态表情包图 | **1:1** | 4 张 | GIF（GIF89a），`313 × 313 px` / `362 × 362 px` / `512 × 512 px` |
-| [`pets/`](pets/README.md) | Agent 桌面宠物套件 | **1:1** | 20 帧 + 7 动图 | 5×4 透明 WebP 图集、20 张 `256 × 256 px` PNG、7 组透明 GIF 与 ES Module 运行时 |
+| [`pets/`](pets/README.md) | Agent 桌面宠物套件 | **1:1** | 每款 20 帧、7 段动画 | Classic 与 Endfield 分别提供 WebP 图集、透明 PNG 和 GIF，共用 ES Module 运行时 |
 | [`community/`](community/README.md) | 社区二创作品 | 表情包 **1:1** | 开放投稿 | 遵循 [Apache License 2.0](../../LICENSE) |
 
 ---

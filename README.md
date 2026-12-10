@@ -41,7 +41,7 @@
   <a href="docs/ip-guide.md">IP 设定与设计元素</a> ·
   <a href="docs/usage-guidelines.md">使用与二创规范</a> ·
   <a href="CONTRIBUTING.md">贡献准则</a> ·
-  <a href="tools/README.md">制作工具规划</a>
+  <a href="tools/README.md">制作工具</a>
 </p>
 
 </div>
@@ -89,6 +89,10 @@
     </td>
   </tr>
 </table>
+
+## 桌面宠物
+
+[Endfield 战术剑道版](characters/missionhub-chan/variants/endfield/reference/missionhub-chan-endfield-reference.png)换上了带橙色细节的战术装备，挥剑时电子竹剑会划出橙色弧线。[Endfield 桌面宠物套件](characters/missionhub-chan/pets/endfield/)提供 20 张透明 PNG、一张 WebP 图集和 7 段 GIF。经典版与 Endfield 版共用一套运行时，网站和 MFCP 可通过 `variant` 选择造型。参见[动画预览与接入示例](characters/missionhub-chan/pets/README.md)。
 
 ## 表情包展示墙
 
@@ -180,7 +184,7 @@ flowchart TD
     R --> M2["CONTRIBUTING.md（贡献要求与 1:1 准则）"]
     R --> M3["LICENSE / NOTICE（Apache 2.0 与声明）"]
     R --> D["docs/（IP 设定与使用规范）"]
-    R --> T["tools/（制作与校验工具规划）"]
+    R --> T["tools/（桌面宠物素材打包工具）"]
     R --> C["characters/（全部 IP 形象目录）"]
 
     C --> IP["missionhub-chan/（MissionHub 娘）"]
@@ -200,7 +204,7 @@ flowchart TD
 | [`docs/ip-guide.md`](docs/ip-guide.md) | MissionHub 娘（v0.1 草稿样稿）完整背景、设计寓意、全部视觉元素与色板参数 |
 | [`docs/usage-guidelines.md`](docs/usage-guidelines.md) | Apache 2.0 权利义务、署名模板、官方背书边界与二次创作建议 |
 | [`characters/missionhub-chan/`](characters/missionhub-chan/README.md) | MissionHub 娘资产目录：含 `reference/`（正式与 Q 版参考图）、`static/`（1:1 静态图）、`animated/`（1:1 动态图）、`manifest.json` 与 `community/` |
-| [`tools/README.md`](tools/README.md) | 后续制作工具预留目录（1:1 校验、多平台导出、标准模板等） |
+| [`tools/README.md`](tools/README.md) | 从姿势原图生成桌面宠物单帧、图集与动画 |
 
 ### 1:1 表情包规格速查
 
